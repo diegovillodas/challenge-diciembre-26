@@ -1,0 +1,44 @@
+﻿@if (plotted().length) {
+  <section class='map' aria-labelledby='priority-map-title' data-testid='edition.priority-map'>
+    <div class='map__head'>
+      <h2 class='map__title' id='priority-map-title'>Mapa de prioridades</h2>
+      <p class='map__note'>Valoraci&oacute;n editorial, no dato de las fuentes. Pulsa un look para ver su detalle.</p>
+    </div>
+    <table class='map__table'>
+      <caption class='visually-hidden'>Novedades seg&uacute;n su impacto en el negocio y cu&aacute;ndo actuar</caption>
+      <thead>
+        <tr>
+          <td class='map__corner'></td>
+          @for (horizon of horizons; track horizon.key) {
+            <th class='map__col' scope='col'>{{ horizon.label }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.key) {
+          <tr>
+            <th class='map__row' scope='row'>{{ row.label }}</th>
+            @for (cell of row.cells; track cell.key) {
+              <td class='map__cell'>
+                @if (cell.items.length) {
+                  <ul class='map__list'>
+                    @for (item of cell.items; track item.id) {
+                      <li>
+                        <button #dot type='button' class='map__item' [attr.aria-label]='item.title' data-testid='edition.priority-item' (click)='opened.emit({ id: item.id, trigger: dot })'>
+                          <span class='map__dot' [style.--tone]='toneVar(item)' aria-hidden='true'>{{ item.number }}</span>
+                          <span class='map__label' aria-hidden='true'>{{ item.tag }}</span>
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <span class='map__empty' aria-hidden='true'>&mdash;</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+}

@@ -1,0 +1,22 @@
+﻿@let news = item();
+<div class='detail__veil' aria-hidden='true' (click)='closed.emit()'></div>
+<aside class='detail' role='dialog' aria-modal='true' aria-labelledby='detail-title' data-testid='edition.detail'>
+  <div class='detail__swatch'>
+    <app-swatch [tone]='news.tone' [number]='news.number' variant='panel' />
+    <button #closeButton type='button' class='detail__close' aria-label='Cerrar detalle' data-testid='edition.detail-close' (click)='closed.emit()'>&times;</button>
+  </div>
+  <div class='detail__body'>
+    <p class='detail__kicker'>{{ news.house }} &middot; {{ news.tag }} &middot; {{ news.date }}</p>
+    <h2 class='detail__title' id='detail-title'>{{ news.title }}</h2>
+    <p class='detail__summary'>{{ news.summary }}</p>
+    @if (news.why) {
+      <p class='detail__why'><strong>{{ whyLabel() }}:</strong> {{ news.why }}</p>
+    }
+    <app-block-renderer [blocks]='news.blocks' />
+    <a class='detail__source' [href]='news.url' target='_blank' rel='noopener' data-testid='edition.detail-source'>Fuente: {{ news.source }} <span aria-hidden='true'>&#8599;</span><span class='visually-hidden'> (se abre en otra pesta&ntilde;a)</span></a>
+    <nav class='detail__nav' aria-label='Navegar entre novedades'>
+      <button type='button' class='detail__step' data-testid='edition.detail-prev' (click)='stepped.emit(-1)'><span aria-hidden='true'>&larr;</span> Anterior</button>
+      <button type='button' class='detail__step' data-testid='edition.detail-next' (click)='stepped.emit(1)'>Siguiente <span aria-hidden='true'>&rarr;</span></button>
+    </nav>
+  </div>
+</aside>

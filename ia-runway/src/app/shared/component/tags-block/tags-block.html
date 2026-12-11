@@ -1,0 +1,15 @@
+﻿@let data = block();
+<app-block-frame [heading]='data.title'>
+  <div class='tags'>
+    @for (group of data.groups; track group.label) {
+      <div class='tags__group'>
+        <p class='tags__label'>{{ group.label }}</p>
+        <ul class='tags__list' [attr.aria-label]='group.label'>
+          @for (tag of group.tags; track tag) {
+            <li [class]='`tags__tag tags__tag--${group.state}`'>{{ tag }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</app-block-frame>

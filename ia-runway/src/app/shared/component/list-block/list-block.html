@@ -1,0 +1,16 @@
+﻿@let data = block();
+<app-block-frame [heading]='data.title'>
+  @if (data.ordered) {
+    <ol class='list list--ordered'>
+      @for (text of data.items; track text) {
+        <li class='list__item'>{{ text }}</li>
+      }
+    </ol>
+  } @else {
+    <ul class='list list--bullets'>
+      @for (text of data.items; track text) {
+        <li class='list__item'>{{ text }}</li>
+      }
+    </ul>
+  }
+</app-block-frame>

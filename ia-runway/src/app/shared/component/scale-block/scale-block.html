@@ -1,0 +1,21 @@
+﻿@let data = block();
+<app-block-frame [heading]='data.title'>
+  <dl class='scale'>
+    @for (item of data.items; track item.label) {
+      <div class='scale__row'>
+        <dt class='scale__label'>{{ item.label }}</dt>
+        <dd class='scale__value'>
+          <span class='scale__meter' aria-hidden='true'>
+            @for (step of steps; track step) {
+              <span class='scale__step' [class.scale__step--on]='step <= item.level'></span>
+            }
+          </span>
+          <span class='scale__text'>{{ item.levelLabel }}</span>
+        </dd>
+      </div>
+    }
+  </dl>
+  @if (data.note) {
+    <p class='scale__note'>{{ data.note }}</p>
+  }
+</app-block-frame>

@@ -1,0 +1,11 @@
+﻿<button type='button' class='layout__skip' data-testid='layout.skip' (click)='skipToContent()'>Saltar al contenido</button>
+<header class='layout__header'>
+  <app-toolbar />
+</header>
+<main class='layout__main' [id]='mainId' tabindex='-1'>
+  <router-outlet />
+</main>
+<footer class='layout__footer'>
+  <span>{{ appName }} &middot; {{ tagline }}</span>
+  <span>{{ updated }}</span>
+</footer>

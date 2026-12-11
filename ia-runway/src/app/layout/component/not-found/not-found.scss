@@ -1,0 +1,15 @@
+﻿:host { display: block; }
+
+.not-found {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4, 16px);
+  max-inline-size: var(--page-max, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(48px, 10vw, 128px);
+  padding-inline: var(--gutter, clamp(16px, 4vw, 48px));
+  &__code { margin: 0; font-family: var(--serif); font-size: clamp(5rem, 14vw, 10rem); line-height: .8; color: var(--line); }
+  &__title { max-inline-size: 20ch; margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; }
+  &__text { max-inline-size: 60ch; margin: 0; font-size: var(--text-md, 17px); line-height: 1.6; color: var(--muted); }
+  &__link { display: inline-flex; align-items: center; min-block-size: 44px; font-size: var(--text-xs, 11px); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; border-block-end: 1px solid var(--ink); }
+}

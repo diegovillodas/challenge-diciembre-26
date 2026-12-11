@@ -1,0 +1,15 @@
+﻿<div class='toolbar'>
+  <nav class='toolbar__tabs' aria-label='Ediciones'>
+    @for (link of links; track link.path) {
+      <a class='toolbar__tab' [routerLink]='link.path' routerLinkActive='toolbar__tab--active' ariaCurrentWhenActive='page' data-testid='layout.tab'>{{ link.label }}</a>
+    }
+  </nav>
+  <a class='toolbar__logo' routerLink='/' data-testid='layout.logo'>{{ appName }}</a>
+</div>
+@if (notice.length) {
+  <ul class='notice' aria-label='Datos de la edici&oacute;n' data-testid='layout.notice'>
+    @for (text of notice; track text) {
+      <li class='notice__item'>{{ text }}</li>
+    }
+  </ul>
+}

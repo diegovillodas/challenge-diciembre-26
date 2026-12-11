@@ -1,0 +1,5 @@
+﻿<div class='block-renderer' data-testid='shared.block-renderer'>
+  @for (entry of rendered(); track $index) {
+    <ng-container *ngComponentOutlet='entry.component; inputs: entry.inputs' />
+  }
+</div>

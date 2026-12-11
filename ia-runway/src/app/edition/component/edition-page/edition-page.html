@@ -1,0 +1,59 @@
+﻿<div class='edition'>
+  <section class='hero' aria-labelledby='edition-title'>
+    <p class='hero__kicker'>{{ edition.copy.part }} &middot; {{ edition.copy.kicker }}</p>
+    <h1 class='hero__title' id='edition-title'>{{ edition.copy.title }} <em>{{ edition.copy.emphasis }}</em></h1>
+    <p class='hero__lede'>{{ edition.copy.lede }}</p>
+  </section>
+
+  @if (edition.copy.brief; as brief) {
+    <section class='brief' aria-labelledby='brief-title' data-testid='edition.brief'>
+      <h2 class='brief__title' id='brief-title'>En 30 segundos</h2>
+      <ul class='brief__list'>
+        @for (line of brief; track line) {
+          <li class='brief__item'>{{ line }}</li>
+        }
+      </ul>
+    </section>
+  }
+
+  <div class='toolbar'>
+    <div class='toolbar__chips' role='group' aria-label='Filtrar por categor&iacute;a'>
+      @for (tag of tags; track tag) {
+        <button type='button' class='toolbar__chip' [class.toolbar__chip--on]='filter() === tag' [attr.aria-pressed]='filter() === tag' data-testid='edition.filter' (click)='filter.set(tag)'>{{ tag }}</button>
+      }
+    </div>
+    <div class='toolbar__density' role='group' aria-label='Columnas'>
+      <span class='toolbar__label' aria-hidden='true'>Vista</span>
+      @for (option of densities; track option) {
+        <button type='button' class='toolbar__density-btn' [class.toolbar__density-btn--on]='density() === option' [attr.aria-pressed]='density() === option' [attr.aria-label]='`Vista en ${option} columnas`' data-testid='edition.density' (click)='density.set(option)'>{{ option }}</button>
+      }
+    </div>
+  </div>
+
+  <section class='rack' aria-label='Novedades' [class.rack--2]='density() === 2' [class.rack--3]='density() === 3'>
+    @for (item of visible(); track item.id; let i = $index) {
+      <app-look-card [item]='item' [whyLabel]='edition.copy.whyLabel' [index]='i' [row]='density() === 1' (opened)='open(item.id, $event)' />
+    } @empty {
+      <p class='rack__empty' role='status'>No hay novedades en esta categor&iacute;a.</p>
+    }
+  </section>
+
+  @if (current(); as selected) {
+    <app-detail-panel [item]='selected' [whyLabel]='edition.copy.whyLabel' (closed)='close()' (stepped)='step($event)' />
+  }
+
+  <app-priority-map [items]='visible()' (opened)='open($event.id, $event.trigger)' />
+
+  <section class='backstage' aria-labelledby='backstage-title'>
+    <p class='backstage__kicker'>Backstage</p>
+    <h2 class='backstage__title' id='backstage-title'>{{ edition.copy.backstageTitle }}</h2>
+    <ul class='backstage__list'>
+      @for (note of edition.copy.notes; track note) {
+        <li class='backstage__item'>{{ note }}</li>
+      }
+      @for (excluded of edition.excluded; track excluded.title) {
+        <li class='backstage__item'><strong>{{ excluded.title }}</strong> &mdash; {{ excluded.reason }}</li>
+      }
+    </ul>
+  </section>
+</div>

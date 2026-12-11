@@ -1,0 +1,18 @@
+﻿@let news = item();
+<article class='look' [class.look--row]='row()' data-testid='edition.look'>
+  <button type='button' class='look__swatch' tabindex='-1' aria-hidden='true' (click)='opened.emit(more)'>
+    <app-swatch [tone]='news.tone' [number]='news.number' [caption]='news.house' variant='card' />
+  </button>
+  <div class='look__body'>
+    <p class='look__meta'><span>{{ news.tag }}</span><span>{{ news.date }}</span></p>
+    <h2 class='look__title'>{{ news.title }}</h2>
+    <p class='look__summary'>{{ news.summary }}</p>
+    @if (news.why) {
+      <p class='look__why'><strong>{{ whyLabel() }}:</strong> {{ news.why }}</p>
+    }
+    <div class='look__actions'>
+      <button #more type='button' class='look__cta' data-testid='edition.open-detail' (click)='opened.emit(more)'>Ver detalle</button>
+      <a class='look__cta' [href]='news.url' target='_blank' rel='noopener' data-testid='edition.source'>{{ news.source }} <span aria-hidden='true'>&#8599;</span><span class='visually-hidden'> (se abre en otra pesta&ntilde;a)</span></a>
+    </div>
+  </div>
+</article>

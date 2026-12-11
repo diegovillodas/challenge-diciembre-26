@@ -1,0 +1,14 @@
+﻿:host { display: block; }
+
+.list {
+  display: grid;
+  gap: var(--block-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  &__item { display: grid; grid-template-columns: var(--space-5) minmax(0, 1fr); gap: var(--space-2); }
+  &__item::before { counter-increment: step; }
+  &--ordered &__item::before { content: counter(step, decimal-leading-zero); font-family: var(--serif); color: var(--muted); }
+  &--bullets &__item::before { content: ''; inline-size: 6px; block-size: 6px; margin-block-start: .6em; border-radius: 50%; background: var(--ink); }
+}

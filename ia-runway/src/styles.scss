@@ -1,0 +1,84 @@
+﻿/* Global design tokens and base styles. Component styles live next to each component. */
+:root {
+  --ink: #141414;
+  --paper: #f5f2ec;
+  --bone: #ebe6dd;
+  --muted: #5f5a52;
+  --line: #d8d1c6;
+
+  --serif: Didot, Bodoni MT, Playfair Display, Georgia, serif;
+  --sans: Helvetica Neue, Helvetica, Arial, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-md: 1.0625rem;
+
+  --tone-sand: #c9b29b;
+  --tone-sage: #8e9a8a;
+  --tone-lilac: #a7a2b5;
+  --tone-oxblood: #9b4a4a;
+  --tone-ecru: #d8cfc0;
+  --tone-graphite: #2f2f2f;
+
+  --page-max: 76rem;
+  --gutter: clamp(16px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

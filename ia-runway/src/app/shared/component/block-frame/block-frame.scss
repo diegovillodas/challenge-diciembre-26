@@ -1,0 +1,14 @@
+﻿:host {
+  display: block;
+  --block-gap: var(--space-2);
+  --block-text: var(--text-sm);
+}
+
+.block-frame {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--line);
+  &__title { margin: 0; font-family: var(--sans); font-size: var(--text-xs); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  &__body { display: grid; gap: var(--block-gap); font-size: var(--block-text); line-height: 1.5; }
+}
