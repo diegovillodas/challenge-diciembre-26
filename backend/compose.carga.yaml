@@ -1,0 +1,21 @@
+services:
+  influxdb:
+    image: influxdb:1.8.2
+    environment:
+      INFLUXDB_DB: k6
+  grafana:
+    image: grafana/grafana:8.1.2
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+    volumes:
+      - ./shared/grafana:/etc/grafana/provisioning:ro
+  k6:
+    image: loadimpact/k6:0.28.0
+    volumes:
+      - ./shared/k6:/scripts:ro
+    environment:
+      BACKEND_URL: http://backend:5000
+      K6_OUT: influxdb=http://influxdb:8086/k6
