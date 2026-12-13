@@ -1,4 +1,4 @@
-# Challenge de diciembre de 2026
+# Challenge de diciembre de 2026 AMS
 
 Este repositorio reúne dos entregas independientes. Cada una tiene su propio código, instrucciones y configuración de Docker Compose.
 
